@@ -10,7 +10,7 @@ export const PRODUCTOS_ROUTE_ADMIN = [
      path:'create',
      canActivate : [permisoGuardGuard],
      data: {permission: 'PRODUCTO_CREATE'},
-     loadComponent: () => import('./pages/producto-create/producto-admin-create/producto-admin-create').then(m => m.ProductoAdminCreate),
+     loadComponent: () => import('./pages/producto-create/producto-create').then(m => m.ProductoCreate),
      
     }
 

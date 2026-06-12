@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductoAdminCreate } from './producto-admin-create';
+import { ProductoCreate } from './producto-create';
 
-describe('ProductoAdminCreate', () => {
-  let component: ProductoAdminCreate;
-  let fixture: ComponentFixture<ProductoAdminCreate>;
+describe('ProductoCreate', () => {
+  let component: ProductoCreate;
+  let fixture: ComponentFixture<ProductoCreate>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductoAdminCreate]
+      imports: [ProductoCreate]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ProductoAdminCreate);
+    fixture = TestBed.createComponent(ProductoCreate);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -8,5 +8,13 @@ export interface ProductoResponse {
     publicado: boolean;
     categoriaId: number;
     nombreCategoria: string;
-    imagenes: string[];
+    imagenPrincipal: string;
+    imagenes: ProductoImagenResponse[];
+
+}
+
+export interface ProductoImagenResponse {
+    id: number;
+    url: string;
+    principal: boolean;
 }

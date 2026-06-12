@@ -16,44 +16,44 @@ import { rolGuardsGuard } from './core/guards/rol/rol-guards-guard';
 
 
 export const routes: Routes = [
+  {path: '', redirectTo: '/inicio', pathMatch: 'full'},
   
+  {
+    path: '',
+    component: PublicLayout,
+    children: [
+      { path: 'inicio', loadComponent: () => import('./features/public/pages/inicio/inicio').then(m => m.Inicio)},
 
- {
-  path: '',
-  component: PublicLayout,
-  children: [
-    { path: '', component: Inicio,  canActivate: [guestGuardGuard], },
+      { path: 'nosotros', loadComponent: () => import('./features/public/pages/nosotros/nosotros').then(m => m.Nosotros) },
+      {
+        path: 'productos',
+        loadChildren: () =>
+          import('./features/productos/productos.route')
+            .then(m => m.PRODUCTOS_ROUTE)
+      },
+      { path: 'servicios', loadComponent: () => import('./features/public/pages/servicios/servicios').then(m => m.Servicios) },
+      { path: 'reclamos', loadComponent: () => import('./features/public/pages/reclamos/reclamos').then(m => m.Reclamos) },
+      { path: 'reservas', loadComponent: () => import('./features/public/pages/reservas/reservas').then(m => m.Reservas) },
 
-    
-    { path: 'nosotros', component: Nosotros },
-    {
-      path: 'productos',
-      loadChildren: () =>
-        import('./features/productos/productos.route')
-          .then(m => m.PRODUCTOS_ROUTE)
-    },
-    { path: 'servicios', component: Servicios },
-    { path: 'reclamos', component: Reclamos },
-    { path: 'reservas', component: Reservas },
-    
-    { path: 'register', component: Register },
-  ]
-},
+      { path: 'register', loadComponent: () => import('./features/auth/pages/register/register').then(m => m.Register), canActivate: [guestGuardGuard] },
+    ]
+  },
 
- {
-  path: 'dashboard',
-  component: EmpleadoLayout,
-  canActivate: [authGuardGuard],
-  data: {roles: ['admin','barbero']},
-  loadChildren:() =>import('../app/features/productos/admin/producto.Admin.route').then(m => m.PRODUCTOS_ROUTE_ADMIN)
-  
-},
+  {
+    path: 'dashboard',
+    component: EmpleadoLayout,
+    canActivate: [authGuardGuard],
+    data: { roles: ['admin', 'barbero'] },
+    loadChildren: () => import('../app/features/productos/admin/producto.Admin.route').then(m => m.PRODUCTOS_ROUTE_ADMIN)
+
+  },
   {
     path: 'login',
-    canActivate: [guestGuardGuard],
-    loadComponent: () => import('./features/auth/pages/login/login').then(m => m.Login)
-  },  
+    
+    loadComponent: () => import('./features/auth/pages/login/login').then(m => m.Login),
+    canActivate: [guestGuardGuard]
+  },
 
-  { path: '**', component: Error404 },
   
+
 ];
